@@ -904,6 +904,11 @@ const tankDetailPhotoKeys = {
   'type-45-240mm-howitzer': 'type-45-240mm-howitzer',
   'universal-carrier': 'universal-carrier',
   'universal-carrier-mk-ii': 'universal-carrier-mk-ii',
+  'jagdpanzer-iv-schurzen': 'jagdpanzer-iv-schurzen',
+  'stug-iv-schurzen': 'stug-iv-schurzen',
+  'panzer-iv-schurzen': 'panzer-iv-schurzen',
+  'stuig-33b': 'stuig-33b',
+  'sturmpanzer-ii-bison': 'sturmpanzer-ii-bison',
   'wespe': 'wespe',
   'zis-42': 'zis-42',
 };
