@@ -903,6 +903,7 @@ const tankDetailPhotoKeys = {
   'type-1-47mm-at-gun': 'type-1-47mm-at-gun',
   'type-45-240mm-howitzer': 'type-45-240mm-howitzer',
   'universal-carrier': 'universal-carrier',
+  'universal-carrier-mk-ii': 'universal-carrier-mk-ii',
   'wespe': 'wespe',
   'zis-42': 'zis-42',
 };

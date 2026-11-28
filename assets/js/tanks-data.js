@@ -3198,8 +3198,8 @@ window.TANKS = [
   },
   {
     slug: 'universal-carrier',
-    name: 'Universal Carrier (Bren Carrier)',
-    nation: 'UK',
+    name: 'New Zealand Bren Carrier (LP1)',
+    nation: 'New Zealand',
     era: 'WW2',
     type: 'Tracked utility vehicle',
     featured: false,
@@ -3218,9 +3218,9 @@ window.TANKS = [
       'Base coat': 1.0,
       'Unpainted': 0.0
     },
-    siteTags: ['Iconic'],
-    fact: 'The Universal Carrier was produced in enormous numbers and served as a weapons carrier, personnel transporter, reconnaissance vehicle, and artillery tractor.',
-    description: 'The Universal Carrier is a compact British tracked utility-vehicle miniature for infantry support, reconnaissance, towing duties, convoy scenes, and Commonwealth formations. Often called the Bren Carrier, it remains visibly much smaller than full-sized armored personnel carriers and tanks.',
+    siteTags: ['Early war'],
+    fact: 'The New Zealand Railways Workshops at Woburn built 40 carriers using a British Bren Carrier as the pattern.',
+    description: 'The New Zealand Bren Carrier is a compact tracked-vehicle miniature for early-war New Zealand forces and infantry support. Its wartime designation was Carrier, Bren No. 2 Mk I/L/. It later became informally known as the LP1.',
     compatibility: 'Compact hex-based tabletop play',
   },
   {
@@ -3330,6 +3330,33 @@ window.TANKS = [
     siteTags: ['Reconnaissance', 'Early war'],
     fact: 'The Sd.Kfz. 222 combined a four-wheel-drive armored chassis with an open-topped turret carrying a 20 mm autocannon and coaxial machine gun.',
     description: 'The Sd.Kfz. 222 is a compact German armored-car miniature for reconnaissance patrols, screening forces, road columns, and early-to-mid-war scenarios. Television fans may also recognize it as Lt. Gruber’s beloved “little tank” driven by Clarence, from ’Allo ’Allo! Its angular hull, four-wheel layout, and small open turret give it a distinctive silhouette beside larger half-tracks and eight-wheeled armored cars.',
+    compatibility: 'Compact hex-based tabletop play',
+  },
+  {
+    slug: 'universal-carrier-mk-ii',
+    name: 'Universal Carrier Mk II',
+    nation: 'UK',
+    era: 'WW2',
+    type: 'Tracked utility vehicle',
+    featured: false,
+    disabled: false,
+    placeholderStyle: 'dark-small',
+    image: 'assets/img/tanks/universal-carrier-mk-ii-base-coat-side-detail.jpg',
+    etsyUrl: 'https://www.etsy.com/listing/4627467686/universal-carrier-mk-ii-british-ww2',
+    scalePrices: {
+      '1:160': 3.5,
+      '1:180': 3.5,
+      '1:200': 3.0,
+      '1:250': 2.5,
+      '1:285': 2.5
+    },
+    finishSurcharges: {
+      'Base coat': 1.0,
+      'Unpainted': 0.0
+    },
+    siteTags: ['Iconic'],
+    fact: 'British and Commonwealth units used Universal Carriers to carry troops, weapons and radios, and to tow light anti-tank guns.',
+    description: 'The Universal Carrier Mk II is a compact British tracked-vehicle miniature for infantry support, reconnaissance patrols, and Commonwealth tabletop forces. This Mk II model features an open crew compartment and is supplied without crew figures.',
     compatibility: 'Compact hex-based tabletop play',
   }
 ];

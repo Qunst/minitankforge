@@ -55,6 +55,6 @@ An accepted timestamp means Resend accepted the email for delivery. Check the Re
 
 The protected GET endpoint at /api/workbench/orders reads saved basket orders in database sequence. It requires the Worker secret WORKBENCH_IMPORT_TOKEN. The same private token and endpoint URL are configured in Workshop/.etsy-private/shop-workbench/site-orders.json on the shop PC. Keep this file private.
 
-Workbench checks at startup and every minute while its server runs. Orders arrive in Drafts with payment set to Waiting for payment. Structured payloads preserve the basket selections and shipping fields. Earlier records use the saved server-generated summary. A failed import retries automatically and keeps its last committed cursor.
+Workbench checks at startup and once an hour while its server runs. Orders arrive in Drafts with payment set to Waiting for payment. Structured payloads preserve the basket selections and shipping fields. Earlier records use the saved server-generated summary. A failed import retries automatically and keeps its last committed cursor.
 
 Deleting an order requires confirmation. Workbench remembers its ID locally so future imports skip it. The site database retains its saved requests after import or local deletion.

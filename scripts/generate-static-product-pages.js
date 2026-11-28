@@ -7,8 +7,8 @@ const siteUrl = 'https://minitankforge.com';
 const today = new Date().toISOString().slice(0, 10);
 const assetVersions = Object.freeze({
   styles: 33,
-  app: 72,
-  tanks: 43,
+  app: 73,
+  tanks: 46,
   sets: 24,
 });
 const tankBrowsePopularityOrder = [

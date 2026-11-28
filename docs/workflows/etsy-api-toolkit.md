@@ -126,6 +126,8 @@ Use this photo order:
 
 All `Base coated` values use image 2. All `Unpainted` values use image 5.
 
+Before using new or replacement base-coat photos on Etsy, complete the [base-coat color check](add-new-tank-photos.md#base-coat-color-check). Resolve any mismatch or uncertain finish with the owner before uploading the affected images.
+
 ### End-to-end creation
 
 Always generate a no-change validation first:

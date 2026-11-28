@@ -5,6 +5,7 @@ Use this workflow when adding a new batch of tank photos to MiniTankForge.
 ## Non-Negotiable Rules
 
 - Do not overwrite final site images until the owner approves the previews.
+- Check every base-coated model against its nation’s standard primer color at intake. Flag mismatches and uncertain finishes to the owner before asking for crop approval or uploading the photos to Etsy.
 - Do not crop every tank to fill the frame.
 - Do not reuse one crop size across a tank's six photos. Camera distance can change between every shot.
 - Measure and normalize every source photograph independently, including painted and unpainted versions of the same angle.
@@ -24,6 +25,13 @@ Use this workflow when adding a new batch of tank photos to MiniTankForge.
   6. base coat front
 - The first file in each group is normally named with the tank name.
 - Never trust file order or colour detection blindly. Visually confirm the finish and angle of all six sources.
+
+## Base-Coat Color Check
+
+1. Identify the vehicle’s catalog nation and look up its standard primer color under [Finish Guide facts](../project-handoff.md#important-existing-content). Apply this check to individual photo replacements as well as new six-photo batches.
+2. Inspect the actual miniature in each submitted base-coat original. Judge the color from well-lit areas of the hull and compare across views when available. Use a known approved reference with similar lighting if the color is ambiguous. Account for highlights, shadows, tabletop reflections, unpainted resin, and shifts in camera white balance.
+3. Record the model, nation, expected color, and observed color with the preview. For a clear mismatch, tell the owner at intake which photos are affected. A warning could read `Universal Carrier Mk II (UK) looks grey in all three base-coat photos. The standard color is brown.` If lighting makes the color uncertain, say so and ask the owner to confirm the finish. If the nation has no documented default, ask for its expected color.
+4. Hold the affected photos from final site or Etsy use until the owner supplies corrected photos or explicitly confirms the different color is intentional. Keep unpainted photos and unrelated models moving through the usual review.
 
 ## Canonical Image Scale
 
@@ -146,6 +154,7 @@ Before requesting approval, provide:
 3. A lineup of all new base-coat side views at canonical scale.
 4. Same-family or nearby-size comparison sheets using existing site photos.
 5. Source measurement overlays or gridded close-ups whenever a landmark is ambiguous.
+6. The base-coat color check, including expected and observed colors and any warnings or owner-approved exceptions.
 
 The normalized scale calculation must be within 1% of `100 px/m`. A larger error blocks approval. Mathematical success alone is insufficient; visually inspect every proposal.
 
@@ -228,6 +237,7 @@ Add the new tank photos from [folder path].
 
 Important:
 Do not overwrite final images until I approve the previews.
+Check the base-coated photos against my standard nation colors at intake and warn me about mismatches before crop approval.
 Use the 16.0 m canonical frame and measure every source photo independently.
 Never reuse one crop size for all six views.
 For side views use hull length, for front views use vehicle width, and for quarter views transfer the same-finish side scale by matching tabletop texture. Use four chassis corners only as a sanity check or fallback.

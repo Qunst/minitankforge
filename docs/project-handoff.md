@@ -475,6 +475,7 @@ Finish Guide facts:
 - Base coat defaults by nation:
   - German tanks: grey
   - US tanks: brown
+  - British tanks: brown
   - Russian/Soviet tanks: green
   - Japanese tanks: khaki/olive-khaki direction
 - Customers can contact Davorin to request different paint/base coat options.
