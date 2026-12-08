@@ -6,8 +6,8 @@ const root = path.resolve(__dirname, '..');
 const siteUrl = 'https://minitankforge.com';
 const today = new Date().toISOString().slice(0, 10);
 const assetVersions = Object.freeze({
-  styles: 33,
-  app: 75,
+  styles: 34,
+  app: 76,
   tanks: 51,
   sets: 24,
 });
@@ -502,6 +502,9 @@ function getTankSnippetType(tank) {
 }
 
 const tankSeoOverrides = {
+  'jagdpanzer-iv-schurzen': {
+    title: 'Jagdpanzer IV/70(V) with Schürzen Miniature | MiniTankForge',
+  },
   'tiger-i': {
     title: 'Tiger I Tank Miniature – 3D Printed Model | MiniTankForge',
     description: 'Tiger I Ausf. E 3D printed WW2 tank miniature model, fully assembled in five scales from 1:160 to 1:285. Choose unpainted or primer base coat.',
@@ -1002,7 +1005,7 @@ function renderTankCatalogCard(tank, data) {
         ${image}
       </a>
       <div>
-        <h3>${escapeHtml(tank.name)}</h3>
+        <h2>${escapeHtml(tank.name)}</h2>
         ${renderTankCatalogTags(tank)}
         <div class="tank-card-price">${escapeHtml(tankCatalogPriceSummary(tankPrices(tank, data.scales, data.finishes)))}</div>
         <p class="muted fun-fact">${escapeHtml(tank.fact)}</p>
@@ -1059,7 +1062,7 @@ function renderSetCatalogCard(set, data) {
         <div class="product-image "><img src="${escapeHtml(image)}" width="1200" height="900" alt="${escapeHtml(setImageAlt(set, 'product card photo'))}" loading="lazy" decoding="async"></div>
       </a>
       <div>
-        <h3>${escapeHtml(set.name)}</h3>
+        <h2>${escapeHtml(set.name)}</h2>
         <div class="product-meta">
           <span class="badge">${escapeHtml(set.category)}</span>
           <span class="badge">${escapeHtml(set.nation)}</span>

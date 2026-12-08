@@ -335,9 +335,15 @@ section {
 }
 
 .info-card h3,
+.product-card h2,
 .product-card h3 {
   margin: .2rem 0 .5rem;
   font-size: 1.08rem
+}
+
+.faq-item h2 {
+  font-size: 1.17em;
+  margin-block: 1em;
 }
 
 .muted {
@@ -1627,6 +1633,7 @@ textarea {
   gap: 16px
 }
 
+.browse-preview-section .product-card h2,
 .browse-preview-section .product-card h3 {
   margin: 0 0 10px;
   font-size: 1.18rem;
@@ -1843,6 +1850,7 @@ textarea {
   min-height: 170px
 }
 
+.features-section .info-card h2,
 .features-section .info-card h3 {
   margin: 4px 0 10px;
   font-size: 1rem;

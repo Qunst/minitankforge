@@ -311,6 +311,9 @@ function getTankSnippetType(tank) {
 }
 
 const tankSeoOverrides = {
+  'jagdpanzer-iv-schurzen': {
+    title: 'Jagdpanzer IV/70(V) with Schürzen Miniature | MiniTankForge',
+  },
   'tiger-i': {
     title: 'Tiger I Tank Miniature – 3D Printed Model | MiniTankForge',
     description: 'Tiger I Ausf. E 3D printed WW2 tank miniature model, fully assembled in five scales from 1:160 to 1:285. Choose unpainted or primer base coat.',
@@ -1016,7 +1019,7 @@ function bindTankDetailGallery(root = document) {
   });
 }
 
-function buildTankCard(tank) {
+function buildTankCard(tank, { headingLevel = 3 } = {}) {
   const detailUrl = getTankDetailUrl(tank);
   const unitName = getTankUnitName(tank);
   const viewLabel = `View ${unitName.charAt(0).toUpperCase()}${unitName.slice(1)}`;
@@ -1027,7 +1030,7 @@ function buildTankCard(tank) {
         ${renderTankVisual(tank)}
       </a>
       <div>
-        <h3>${tank.name}</h3>
+        <h${headingLevel}>${tank.name}</h${headingLevel}>
         ${renderTankSiteTags(tank, { limit: 4, modifier: 'tank-tag-list-card', context: 'card' })}
         <div class="tank-card-price">${getTankPriceRange(tank)}</div>
         <p class="muted fun-fact">${tank.fact}</p>
@@ -1256,7 +1259,7 @@ function renderBrowseGrid() {
 
   updateTankBrowseSummary(filtered.length, visibleTanks.length, searchValue);
   target.innerHTML = sorted.length
-    ? sorted.map(buildTankCard).join('')
+    ? sorted.map(tank => buildTankCard(tank, { headingLevel: 2 })).join('')
     : `<div class="browse-empty-state card">${searchValue.trim()
       ? 'No tanks match your search and filters.'
       : 'No tanks match the current filters.'}</div>`;
@@ -2327,7 +2330,7 @@ function bindSetDetailGallery(root = document) {
   });
 }
 
-function buildSetCard(set) {
+function buildSetCard(set, { headingLevel = 3 } = {}) {
   const detailUrl = getSetDetailUrl(set);
 
   return `
@@ -2336,7 +2339,7 @@ function buildSetCard(set) {
         ${renderSetVisual(set)}
       </a>
       <div>
-        <h3>${set.name}</h3>
+        <h${headingLevel}>${set.name}</h${headingLevel}>
         <div class="product-meta">
           <span class="badge">${set.category}</span>
           <span class="badge">${set.nation}</span>
@@ -2382,7 +2385,7 @@ function renderSetsGrid() {
     })
     .map(item => item.set);
 
-  container.innerHTML = sorted.map(buildSetCard).join('');
+  container.innerHTML = sorted.map(set => buildSetCard(set, { headingLevel: 2 })).join('');
 }
 
 function populateSetFilters() {

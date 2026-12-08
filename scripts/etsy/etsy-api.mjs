@@ -1386,6 +1386,200 @@ async function commandCreateCompleteDraft(config, args) {
   console.log(`Complete unpublished draft is ready for manual Etsy review: ${result.listingId}`);
 }
 
+function validateFixedDraftPlan(plan) {
+  validateDraftPlan(plan);
+  if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(plan.slug)) {
+    throw new Error("Use a lowercase, hyphenated product slug.");
+  }
+  if (!Number.isSafeInteger(plan.quantity) || plan.quantity < 1 ||
+      !Number.isSafeInteger(plan.price_minor) || plan.price_minor < 1 ||
+      !/^[A-Z]{3}$/.test(plan.currency_code)) {
+    throw new Error("Fixed draft requires positive integer quantity and price_minor, plus currency_code.");
+  }
+  if (plan.pack_size_labels || plan.variation_images) {
+    throw new Error("A fixed draft must not specify variations.");
+  }
+  if (!Array.isArray(plan.materials) || !plan.materials.length ||
+      new Set(plan.tags.map((tag) => tag.toLowerCase())).size !== 13 ||
+      plan.tags.some((tag) => !tag.trim()) ||
+      plan.images.some((image) => !image.alt_text?.trim() || !/\.jpe?g$/i.test(image.path)) ||
+      new Set(plan.images.map((image) => image.alt_text)).size !== plan.images.length) {
+    throw new Error("Fixed draft requires materials, 13 unique tags, and JPEGs with unique alt text.");
+  }
+  if (typeof plan.should_auto_renew !== "boolean") {
+    throw new Error("Set should_auto_renew explicitly for a fixed draft.");
+  }
+}
+
+async function fixedDraftSetup(config, plan, shopId) {
+  const [template, shop, propertyResponse] = await Promise.all([
+    api(config, `/listings/${plan.template_listing_id}`),
+    api(config, `/shops/${shopId}`),
+    api(config, `/shops/${shopId}/listings/${plan.template_listing_id}/properties`),
+  ]);
+  if (template.state !== "active" || String(template.shop_id) !== String(shopId) ||
+      template.listing_type !== "physical") {
+    throw new Error("The template must be an active physical listing from the authenticated shop.");
+  }
+  const divisor = template.price?.divisor;
+  if (shop.currency_code !== plan.currency_code || template.price?.currency_code !== plan.currency_code ||
+      !Number.isSafeInteger(divisor) || divisor < 1) {
+    throw new Error("Fixed draft currency does not match the live shop/template.");
+  }
+  for (const field of ["taxonomy_id", "shipping_profile_id", "return_policy_id", "readiness_state_id"]) {
+    if (!template[field]) throw new Error(`The physical template has no ${field}.`);
+  }
+  const form = {
+    quantity: plan.quantity,
+    title: plan.title,
+    description: plan.description,
+    price: plan.price_minor / divisor,
+    who_made: template.who_made,
+    when_made: plan.when_made || template.when_made,
+    taxonomy_id: template.taxonomy_id,
+    shipping_profile_id: template.shipping_profile_id,
+    return_policy_id: template.return_policy_id,
+    readiness_state_id: template.readiness_state_id,
+    shop_section_id: template.shop_section_id,
+    should_auto_renew: plan.should_auto_renew,
+    is_supply: template.is_supply,
+    type: "physical",
+    tags: plan.tags,
+    materials: plan.materials,
+  };
+  const attributes = [];
+  for (const value of plan.attribute_values || []) {
+    const source = (propertyResponse.results || propertyResponse)
+      .find((property) => property.values?.includes(value));
+    if (!source) throw new Error(`Template does not have the requested structured attribute: ${value}`);
+    const valueId = source.value_ids?.[source.values.indexOf(value)];
+    if (valueId == null) throw new Error(`Template does not provide a value ID for: ${value}`);
+    attributes.push({
+      property_id: source.property_id,
+      form: {
+        value_ids: [valueId],
+        values: [value],
+        ...(source.scale_id == null ? {} : { scale_id: source.scale_id }),
+      },
+    });
+  }
+  return { form, attributes, template_title: template.title };
+}
+
+async function verifyFixedDraft(config, shopId, listingId, plan, setup, allowActive = false) {
+  const [listing, inventory, propertyResponse] = await Promise.all([
+    api(config, `/listings/${listingId}`, { query: { includes: "Images" } }),
+    api(config, `/listings/${listingId}/inventory`),
+    api(config, `/shops/${shopId}/listings/${listingId}/properties`),
+  ]);
+  const errors = [];
+  const matchesPrice = (price) => price?.currency_code === plan.currency_code &&
+    Number(price.amount) / Number(price.divisor) === setup.form.price;
+  if (String(listing.shop_id) !== String(shopId)) errors.push("shop mismatch");
+  if (listing.state !== "draft" && !(allowActive && listing.state === "active")) {
+    errors.push(`unexpected listing state: ${listing.state}`);
+  }
+  if (listing.listing_type !== "physical") errors.push("not a physical listing");
+  if (!matchesPrice(listing.price)) errors.push("listing price or currency mismatch");
+  if (listing.quantity !== plan.quantity) errors.push(`listing quantity is ${listing.quantity}`);
+  if (normalizeEtsyText(listing.title) !== normalizeEtsyText(plan.title)) errors.push("title mismatch");
+  if (normalizeEtsyText(listing.description) !== normalizeEtsyText(plan.description)) errors.push("description mismatch");
+  for (const field of ["tags", "materials"]) {
+    const canonical = (items) => JSON.stringify([...(items || [])].map(normalizeEtsyText).sort());
+    if (canonical(listing[field]) !== canonical(plan[field])) errors.push(`${field} mismatch`);
+  }
+  for (const field of ["who_made", "when_made", "taxonomy_id", "shipping_profile_id", "return_policy_id",
+    "readiness_state_id", "shop_section_id", "should_auto_renew", "is_supply"]) {
+    if (listing[field] !== setup.form[field]) errors.push(`${field} mismatch`);
+  }
+  const products = (inventory.products || []).filter((item) => !item.is_deleted);
+  const offerings = (products[0]?.offerings || []).filter((item) => !item.is_deleted);
+  if (listing.has_variations || products.length !== 1 || products[0]?.property_values?.length ||
+      ["price_on_property", "quantity_on_property", "sku_on_property"].some((key) => inventory[key]?.length)) {
+    errors.push("not a single fixed product with no variations");
+  }
+  if (offerings.length !== 1 || !offerings[0].is_enabled ||
+      offerings[0].quantity !== plan.quantity || !matchesPrice(offerings[0].price)) {
+    errors.push("fixed offering price, quantity, or enabled status mismatch");
+  }
+  const photos = [...(listing.images || [])].sort((a, b) => a.rank - b.rank);
+  if (photos.length !== plan.images.length ||
+      photos.some((photo, index) => normalizeEtsyText(photo.alt_text) !== normalizeEtsyText(plan.images[index]?.alt_text))) {
+    errors.push("photo count, order, or alt text mismatch");
+  }
+  const properties = propertyResponse.results || propertyResponse;
+  for (const attribute of setup.attributes) {
+    const actual = properties.find((item) => item.property_id === attribute.property_id);
+    if (JSON.stringify(actual?.values) !== JSON.stringify(attribute.form.values)) {
+      errors.push(`structured attribute mismatch: ${attribute.form.values[0]}`);
+    }
+  }
+  const result = {
+    listing_id: Number(listingId), title: listing.title, state: listing.state,
+    price: listing.price, quantity: listing.quantity, products: products.length,
+    variations: Boolean(listing.has_variations), images: photos.length, tags: listing.tags?.length,
+    result: errors.length ? "FAIL" : "PASS", errors,
+  };
+  const recordFile = join(PRIVATE_DIR, "drafts", `${plan.slug}-${listingId}-fixed-verified.json`);
+  await writeJsonAtomic(recordFile, { ...result, listing, inventory, properties });
+  console.log(JSON.stringify(result, null, 2));
+  if (errors.length) throw new Error(`Listing ${listingId} verification failed: ${errors.join(", ")}.`);
+}
+
+async function commandCreateFixedDraft(config, args) {
+  const apply = args.includes("--apply");
+  const [planPath] = args.filter((arg) => arg !== "--apply");
+  if (!planPath) throw new Error("Usage: create-fixed-draft <plan.json> [--apply]");
+  const plan = await readJson(resolve(ROOT, planPath));
+  validateFixedDraftPlan(plan);
+  const shopId = await getShopId(config);
+  const [setup, active, drafts] = await Promise.all([
+    fixedDraftSetup(config, plan, shopId),
+    allShopListings(config, shopId, "active"),
+    allShopListings(config, shopId, "draft"),
+  ]);
+  const titleKey = (listing) => normalizeEtsyText(listing.title).trim().toLowerCase();
+  const duplicate = [...active, ...drafts].find((listing) => titleKey(listing) === titleKey(plan));
+  if (duplicate) throw new Error(`This listing already exists: ${duplicate.listing_id} (${duplicate.state}).`);
+  const timestamp = new Date().toISOString().replace(/[:.]/g, "-");
+  const recordFile = join(PRIVATE_DIR, "drafts", `${plan.slug}-${timestamp}-fixed-${apply ? "apply" : "dry-run"}.json`);
+  await writeJsonAtomic(recordFile, { ...setup, shop_id: shopId, template_listing_id: plan.template_listing_id,
+    currency_code: plan.currency_code, images: plan.images });
+  console.log(`${apply ? "Validated" : "Dry run"}: ${plan.title} — ${setup.form.price} ${plan.currency_code}, quantity ${plan.quantity}, no variations.`);
+  console.log(`Template settings: ${setup.template_title}. Images: ${plan.images.length}. Record: ${recordFile}`);
+  if (!apply) return console.log("No Etsy data changed.");
+
+  const created = await api(config, `/shops/${shopId}/listings`, { method: "POST", form: setup.form });
+  const listingId = created.listing_id;
+  if (!listingId) throw new Error("Etsy did not return a listing ID; check drafts before retrying.");
+  console.log(`Draft created: https://www.etsy.com/your/shops/me/listing-editor/edit/${listingId}`);
+  await writeJsonAtomic(recordFile, { ...setup, shop_id: shopId, template_listing_id: plan.template_listing_id,
+    currency_code: plan.currency_code, images: plan.images, listing_id: listingId });
+  if (created.state !== "draft") throw new Error(`Etsy returned unexpected state for ${listingId}: ${created.state}`);
+  for (const [index, photo] of plan.images.entries()) {
+    await apiMultipart(config, `/shops/${shopId}/listings/${listingId}/images`, {
+      image: { filePath: resolve(ROOT, photo.path), mimeType: "image/jpeg" },
+      rank: index + 1, overwrite: false, is_watermarked: false, alt_text: photo.alt_text,
+    });
+    console.log(`Uploaded photo ${index + 1}/${plan.images.length}.`);
+  }
+  for (const { property_id, form } of setup.attributes) {
+    await api(config, `/shops/${shopId}/listings/${listingId}/properties/${property_id}`, { method: "PUT", form });
+  }
+  await verifyFixedDraft(config, shopId, listingId, plan, setup);
+}
+
+async function commandCheckFixedListing(config, args) {
+  const [listingId, planPath] = args;
+  if (!/^\d+$/.test(listingId || "") || !planPath) {
+    throw new Error("Usage: check-fixed-listing <listing-id> <plan.json>");
+  }
+  const plan = await readJson(resolve(ROOT, planPath));
+  validateFixedDraftPlan(plan);
+  const shopId = await getShopId(config);
+  await verifyFixedDraft(config, shopId, listingId, plan, await fixedDraftSetup(config, plan, shopId), true);
+}
+
 async function commandUpdateDraft(config, args) {
   const apply = args.includes("--apply");
   const values = args.filter((value) => value !== "--apply");
@@ -1943,6 +2137,8 @@ Usage:
   node scripts/etsy/etsy-api.mjs rename-values <listing-id> "<property>" "old=new" [...] [--apply]
   node scripts/etsy/etsy-api.mjs create-draft <plan.json> [--apply]
   node scripts/etsy/etsy-api.mjs create-complete-draft <plan.json> [--apply]
+  node scripts/etsy/etsy-api.mjs create-fixed-draft <plan.json> [--apply]
+  node scripts/etsy/etsy-api.mjs check-fixed-listing <listing-id> <plan.json>
   node scripts/etsy/etsy-api.mjs update-draft <listing-id> <plan.json> [--apply]
 
 Write commands are dry runs unless --apply is explicitly supplied. Draft creation never publishes.`);
@@ -1972,6 +2168,8 @@ async function main() {
   if (command === "rename-values") return commandRenameValues(config, args);
   if (command === "create-draft") return commandCreateDraft(config, args);
   if (command === "create-complete-draft") return commandCreateCompleteDraft(config, args);
+  if (command === "create-fixed-draft") return commandCreateFixedDraft(config, args);
+  if (command === "check-fixed-listing") return commandCheckFixedListing(config, args);
   if (command === "update-draft") return commandUpdateDraft(config, args);
   throw new Error(`Unknown command: ${command}`);
 }

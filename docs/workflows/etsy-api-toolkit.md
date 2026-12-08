@@ -161,6 +161,27 @@ The command:
 For a batch, dry-run every plan first. Create one listing at a time and do not continue
 past a failed verification until it is understood.
 
+### Fixed-price sets without variations
+
+Use the fixed-draft commands for a physical set sold as one configuration. The
+template must be a live physical listing in the same shop; it supplies the
+category, shop section, shipping, returns, and processing settings, not its inventory.
+Set the price as integer minor units with an explicit shop currency code, a set
+quantity, and an auto-renew choice. Supply the set's actual photos and materials.
+Optional `attribute_values` must exist as structured values on the live template.
+
+```powershell
+node scripts/etsy/etsy-api.mjs create-fixed-draft .etsy-private/plans/SET-SLUG.json
+node scripts/etsy/etsy-api.mjs create-fixed-draft .etsy-private/plans/SET-SLUG.json --apply
+node scripts/etsy/etsy-api.mjs check-fixed-listing LISTING_ID .etsy-private/plans/SET-SLUG.json
+```
+
+The dry run checks for a duplicate and reports the verified currency, price,
+quantity, photos, and template. Apply creates an unpublished draft and reads
+back its single offering, absence of variations, copy, photos, and policies.
+Do not rerun creation if Etsy already returned an editor link; inspect that
+draft instead. The manual review and publication steps below still apply.
+
 ### Guarded title-only update
 
 Use the title command when an existing active or draft listing only needs a corrected
