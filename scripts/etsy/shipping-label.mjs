@@ -8,11 +8,12 @@ import { pathToFileURL } from "node:url";
 import process from "node:process";
 
 const ROOT = resolve(import.meta.dirname, "../..");
+const WORKSHOP_ROOT = resolve(ROOT, "../minitankforge unpushed/Workshop");
 const ENV_FILE = join(ROOT, ".env.etsy.local");
 const PRIVATE_DIR = join(ROOT, ".etsy-private");
 const TOKEN_FILE = join(PRIVATE_DIR, "oauth-token.json");
 const SHOP_FILE = join(PRIVATE_DIR, "shop.json");
-const TEST_ORDER_FILE = join(PRIVATE_DIR, "shipping-label-test-order.json");
+const TEST_ORDER_FILE = join(WORKSHOP_ROOT, ".etsy-private", "shipping-label-test-order.json");
 const RENDERER = join(import.meta.dirname, "render-shipping-label.py");
 const API_BASE = "https://api.etsy.com/v3/application";
 const TOKEN_URL = "https://api.etsy.com/v3/public/oauth/token";
@@ -516,7 +517,7 @@ async function renderNormalized(normalized, outputPath) {
   const receiptPart = normalized.orders?.length
     ? `batch-${normalized.orders.map((order) => order.receipt_id || "test").join("-")}`
     : normalized.receipt_id || "test";
-  const privateJson = join(PRIVATE_DIR, "shipping-labels", `${receiptPart}.json`);
+  const privateJson = join(WORKSHOP_ROOT, ".etsy-private", "shipping-labels", `${receiptPart}.json`);
   await writeJsonAtomic(privateJson, normalized);
   await mkdir(dirname(outputPath), { recursive: true });
   await runRenderer(privateJson, outputPath);
@@ -535,7 +536,8 @@ async function commandLabel(config, args) {
       "Etsy did not return a complete shipping address for this receipt. Address access can depend on Etsy approval; do not print an incomplete label.",
     );
   }
-  const outputPath = resolve(ROOT, options.output || join("output", "shipping-labels", `etsy-${receiptId}.pdf`));
+  const outputPath = options.output ? resolve(ROOT, options.output)
+    : join(WORKSHOP_ROOT, "output", "shipping-labels", `etsy-${receiptId}.pdf`);
   await renderNormalized(normalized, outputPath);
 }
 
@@ -587,10 +589,8 @@ async function commandBatch(config, args) {
     source: "etsy_api_batch",
     orders,
   };
-  const outputPath = resolve(
-    ROOT,
-    options.output || join("output", "shipping-labels", `etsy-${positional.join("-")}.pdf`),
-  );
+  const outputPath = options.output ? resolve(ROOT, options.output)
+    : join(WORKSHOP_ROOT, "output", "shipping-labels", `etsy-${positional.join("-")}.pdf`);
   await renderNormalized(normalized, outputPath);
 }
 
@@ -633,7 +633,8 @@ async function commandTest(config, args) {
       ? fixture.uk_vat
       : null,
   };
-  const outputPath = resolve(ROOT, options.output || join("output", "shipping-labels", "test-benjamin-peant.pdf"));
+  const outputPath = options.output ? resolve(ROOT, options.output)
+    : join(WORKSHOP_ROOT, "output", "shipping-labels", "test-benjamin-peant.pdf");
   await renderNormalized(normalized, outputPath);
 }
 

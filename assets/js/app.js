@@ -909,6 +909,8 @@ const tankDetailPhotoKeys = {
   'panzer-iv-schurzen': 'panzer-iv-schurzen',
   'stuig-33b': 'stuig-33b',
   'sturmpanzer-ii-bison': 'sturmpanzer-ii-bison',
+  't-34-76-uztm': 't-34-76-uztm',
+  'sherman-m4a3-105-h5': 'sherman-m4a3-105-h5',
   'wespe': 'wespe',
   'zis-42': 'zis-42',
 };

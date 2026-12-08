@@ -47,7 +47,7 @@ The output includes each receipt ID, customer name, country, value, and items. T
 node scripts/etsy/shipping-label.mjs label RECEIPT_ID
 ```
 
-The PDF is written to `output/shipping-labels/etsy-RECEIPT_ID.pdf`. A normalized private source record is saved under `.etsy-private/shipping-labels/` so the printed values can be audited without storing customer data in Git.
+The PDF is written to `D:/Sites/minitankforge unpushed/Workshop/output/shipping-labels/etsy-RECEIPT_ID.pdf`. A normalized private source record is saved under `D:/Sites/minitankforge unpushed/Workshop/.etsy-private/shipping-labels/`. Keep all Workbench code, generated documents, and local tool outputs inside Workshop, outside the main site repository. Older outputs moved from the site are preserved in `Workshop/archive/main-site/` with their original folder structure.
 
 Optional overrides:
 
@@ -55,7 +55,7 @@ Optional overrides:
 node scripts/etsy/shipping-label.mjs label RECEIPT_ID --description "Lone Sherman Full Pack Base coat"
 node scripts/etsy/shipping-label.mjs label RECEIPT_ID --phone "+39 324 681 2614"
 node scripts/etsy/shipping-label.mjs label RECEIPT_ID --value 18.79 --currency GBP
-node scripts/etsy/shipping-label.mjs label RECEIPT_ID --output "output/shipping-labels/custom-name.pdf"
+node scripts/etsy/shipping-label.mjs label RECEIPT_ID --output "D:/Sites/minitankforge unpushed/Workshop/output/shipping-labels/custom-name.pdf"
 ```
 
 Etsy Shop Manager can display a buyer phone number that is omitted from the Etsy API receipt response. By default, use only the API address and do not open Shop Manager or assume that a phone number exists. Only when the user explicitly says an order has a phone number, open that order's **Ship to** panel in Shop Manager, retrieve the number, and pass it with `--phone`. The number is printed beneath the address in a smaller font.
@@ -101,7 +101,7 @@ The renderer needs Python with `reportlab`. Codex uses the bundled document runt
 
 ## Test run from the supplied example
 
-The supplied customer example is stored only in the ignored private fixture `.etsy-private/shipping-label-test-order.json` and is never committed.
+The supplied customer example is stored only in `D:/Sites/minitankforge unpushed/Workshop/.etsy-private/shipping-label-test-order.json` and is never committed.
 
 ```powershell
 node scripts/etsy/shipping-label.mjs test

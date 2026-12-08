@@ -3498,5 +3498,61 @@ window.TANKS = [
     fact: 'The Sturmpanzer II carried the 15 cm sIG 33 on a lengthened Panzer II chassis.',
     description: 'A German WWII self-propelled infantry gun miniature with an open fighting compartment. Also called the Bison II, it represents the lengthened Panzer II-based vehicle used in North Africa.',
     compatibility: 'Compact hex-based tabletop play',
+  },
+  {
+    slug: 't-34-76-uztm',
+    name: 'T-34/76 UZTM Formochka (Stamped Turret)',
+    nation: 'USSR',
+    era: 'WW2',
+    type: 'Medium tank',
+    packUnit: 'tank',
+    featured: false,
+    disabled: false,
+    placeholderStyle: 'dark-medium',
+    image: 'assets/img/tanks/t-34-76-uztm-base-coat-side-detail.jpg',
+    etsyUrl: 'https://www.etsy.com/listing/4635320932/t-3476-uztm-formochka-soviet-ww2-tank',
+    scalePrices: {
+      '1:160': 3.5,
+      '1:180': 3.5,
+      '1:200': 3.0,
+      '1:250': 2.5,
+      '1:285': 2.5
+    },
+    finishSurcharges: {
+      'Base coat': 1.0,
+      'Unpainted': 0.0
+    },
+    siteTags: ['Eastern Front'],
+    fact: 'Uralmash produced the rounded stamped turret shell from armor plate and supplied some to the Chelyabinsk plant.',
+    description: 'This Soviet T-34/76 miniature depicts the Uralmash stamped turret, often called the Formochka. Its smoothly rounded shoulders and two round roof hatches give the 1943 variant a distinctive profile.',
+    compatibility: 'Compact hex-based tabletop play',
+  },
+  {
+    slug: 'sherman-m4a3-105-h5',
+    name: 'Sherman M4A3(105) H5 (POA-CWS-H5 Flame Tank)',
+    nation: 'USA',
+    era: 'WW2',
+    type: 'Flame tank',
+    packUnit: 'tank',
+    featured: false,
+    disabled: false,
+    placeholderStyle: 'dark-medium',
+    image: 'assets/img/tanks/sherman-m4a3-105-h5-base-coat-side-detail.jpg',
+    etsyUrl: 'https://www.etsy.com/listing/4635317177/sherman-m4a3105-poa-cws-h5-flame-tank',
+    scalePrices: {
+      '1:160': 3.5,
+      '1:180': 3.5,
+      '1:200': 3.0,
+      '1:250': 2.5,
+      '1:285': 2.5
+    },
+    finishSurcharges: {
+      'Base coat': 1.0,
+      'Unpainted': 0.0
+    },
+    siteTags: ['Korean War'],
+    fact: 'The U.S. Marine Corps used the H5 Sherman flame tank during the Korean War. Earlier Sherman flame tanks were called “Zippos” at Iwo Jima. At Okinawa, Sherman conversions fitted with Ronson-type flamethrowers were known as “Ronsons.”',
+    description: 'This American Sherman miniature shows the POA-CWS-H5 conversion on the wide-track M4A3(105) chassis. Its turret retains the 105 mm howitzer with a separate flame projector alongside it.',
+    compatibility: 'Compact hex-based tabletop play',
   }
 ];

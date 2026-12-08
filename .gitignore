@@ -6,6 +6,8 @@
 !.env.example
 
 # local tooling, caches, and generated deliverables
+__pycache__/
+*.py[cod]
 .python-packages/
 .codex/logs/
 .codex/chrome-profile*/
@@ -24,3 +26,8 @@ extra tools/
 .tmp-*/
 functions/.generated/
 .etsy-private/
+
+# The desktop Workbench belongs in ../minitankforge unpushed/Workshop.
+Workshop/
+workshop/
+scripts/shop-workbench/

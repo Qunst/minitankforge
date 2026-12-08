@@ -4,6 +4,10 @@
 .assetsignore
 .etsy-private
 .etsy-private/**
+Workshop
+Workshop/**
+workshop
+workshop/**
 .github
 .github/**
 .agents
