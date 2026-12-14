@@ -79,6 +79,7 @@ Important assets:
 - `assets/img/minitankforge-hex-logo-home.webp` - optimized 256px homepage hero mark
 - `docs/workflows/add-new-tank-photos.md` - saved workflow for adding tank photos
 - `docs/workflows/make-etsy-listing-packet.md` - saved workflow for Etsy listing packets
+- `<unpushed-root>/stledits/` - local workspace for miniature STL edits, edited STL files, and their workflows. For fragile tracks, start with `stledits/reinforce-miniature-stl-tracks.md` in the unpushed workspace.
 - `docs/tank-popularity-sorting.md` - research notes and maintenance guidance for the default tank browse order
 - `docs/marketing-plan-2026.md` - concrete 90-day marketing plan for Etsy sales and MiniTankForge traffic
 - `<unpushed-root>/social/` - required portable workspace for all social-media assets, captions, drafts, outreach notes, and production scripts; `<unpushed-root>` means the local unpushed folder on the current computer, and these files must not be added to the main repository

@@ -3554,5 +3554,33 @@ window.TANKS = [
     fact: 'The U.S. Marine Corps used the H5 Sherman flame tank during the Korean War. Earlier Sherman flame tanks were called “Zippos” at Iwo Jima. At Okinawa, Sherman conversions fitted with Ronson-type flamethrowers were known as “Ronsons.”',
     description: 'This American Sherman miniature shows the POA-CWS-H5 conversion on the wide-track M4A3(105) chassis. Its turret retains the 105 mm howitzer with a separate flame projector alongside it.',
     compatibility: 'Compact hex-based tabletop play',
+  },
+  {
+    slug: 'p26-40',
+    name: 'P26/40 (Carro Pesante P40)',
+    nation: 'Italy',
+    era: 'WW2',
+    type: 'Heavy tank',
+    packUnit: 'tank',
+    featured: false,
+    disabled: false,
+    placeholderStyle: 'dark-medium',
+    image: 'assets/img/tanks/p26-40-base-coat-side-detail.jpg',
+    etsyUrl: 'https://www.etsy.com/listing/4640078046/italian-p2640-carro-pesante-p40-ww2-tank',
+    scalePrices: {
+      '1:160': 3.5,
+      '1:180': 3.5,
+      '1:200': 3.0,
+      '1:250': 2.5,
+      '1:285': 2.5
+    },
+    finishSurcharges: {
+      'Base coat': 1.0,
+      'Unpainted': 0.0
+    },
+    siteTags: ['Late war'],
+    fact: 'Italy classified the P26/40 as a heavy tank. Most examples were completed after the September 1943 armistice under German control.',
+    description: 'This Italian WWII miniature depicts the Fiat-Ansaldo P26/40, also known as the P40. Its sloped, riveted hull and angular turret distinguish it from the earlier M13/40 and M14/41.',
+    compatibility: 'Compact hex-based tabletop play',
   }
 ];

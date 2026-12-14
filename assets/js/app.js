@@ -914,6 +914,7 @@ const tankDetailPhotoKeys = {
   'sturmpanzer-ii-bison': 'sturmpanzer-ii-bison',
   't-34-76-uztm': 't-34-76-uztm',
   'sherman-m4a3-105-h5': 'sherman-m4a3-105-h5',
+  'p26-40': 'p26-40',
   'wespe': 'wespe',
   'zis-42': 'zis-42',
 };
