@@ -3,6 +3,11 @@
 }
 
 @media (max-width: 480px) {
+  .scale-guide-catalog .section-head {
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
   .scale-guide-dimensions .table th,
   .scale-guide-dimensions .table td {
     padding: 12px 7px;
